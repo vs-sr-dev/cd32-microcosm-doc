@@ -110,11 +110,25 @@ movea.l  d0,a1
 jsr      -414(a6)         ; CloseLibrary
 ```
 
-The result is never stored and never tested. The library is opened and closed
-in four instructions, and there is no `libs/` directory on the disc for it to be
-found in, so on a real machine the open fails and `CloseLibrary(NULL)` is a
-no-op. It is a ghost of a build in which the animation player was a shared
-library. See [11](11-archaeology.md).
+The result is never stored and never tested, and the library is not on the disc.
+That is correct and documented behaviour, not a mistake: `freeanim.library` is
+the **CD32 ROM library that owns the boot animation**, and per the *Amiga CD32
+Developer Notes* (Commodore, 19 May 1993, chapter 3) the open/close pair *is*
+the interface. `OpenLibrary` tells the animation to start shutting down and
+returns immediately; `CloseLibrary` waits for it to finish; the gap between them
+is where the title is supposed to do its initialisation. The notes also tell
+developers not to error-check the open, so that the same binary still runs on a
+plain Amiga with a CD-ROM where the library does not exist — which is exactly
+what this code does.
+
+What is unusual here is the **gap, which is zero**. Every other disc in this
+pipeline opens `freeanim` first and closes it after its set-up; Microcosm has
+already allocated its globals, hooked its exception vectors, installed a copper
+list and opened three libraries by the time it gets here, and then puts the open
+and the close four instructions apart with nothing between them. The position is
+still right — the very next instruction is `LoadView(NULL)`, and the notes say
+to do this before touching the display — but the game hands the boot animation
+no time at all to fade out. See [11](11-archaeology.md).
 
 ## MAIN/LOOKATCD.S — turning file names into sector offsets
 

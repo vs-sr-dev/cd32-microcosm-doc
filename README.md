@@ -95,9 +95,12 @@ appears **195 times** across the executable and the overlays. A missing library,
 a drive that will not report double speed, a short read, a bad checksum — all of
 them print those three words in a debug font and stop.
 
-**`freeanim.library` is opened and immediately closed**, its handle discarded,
-with no `libs/` directory on the disc for it to be found in. Four instructions
-left over from a build where the animation player was a shared library.
+**`freeanim.library` is opened and closed four instructions apart, with nothing
+in between.** That open/close pair is the documented CD32 way to dismiss the boot
+animation — the open starts the fade, the close waits for it — and the interval
+between them is where a title is supposed to initialise. Microcosm has already
+finished initialising by the time it gets there, so the boot animation is given
+no time at all.
 
 **A 203-second Red Book music track that nothing plays.** It is finished music —
 continuous to 195 s, then a clean fade — and no `CD_PLAYTRACK`, `CD_PLAYMSF` or

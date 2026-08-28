@@ -51,7 +51,7 @@ So these are the stubs of the generator that wrote `filelist.s` and
 timestamps put them 75 minutes after `cbmbuild` was written, which is when the
 file table describing `cbmbuild` would have had to be regenerated.
 
-## `freeanim.library`
+## `freeanim.library`: correct, and with a zero-length gap
 
 ```
 lea      "freeanim.library",a1
@@ -61,14 +61,23 @@ movea.l  d0,a1
 jsr      -414(a6)          ; CloseLibrary
 ```
 
-Four instructions at hunk offset `0x07d8`. The handle is never stored and never
-tested, and there is **no `libs/` directory anywhere on the disc**, so the open
-fails and the close is a no-op on a null pointer.
+Four instructions at hunk offset `0x07d8`, the handle never stored and never
+tested. This is **not** a leftover, although it reads like one until you check:
+`freeanim.library` is the CD32 ROM library that owns the boot animation, and per
+the *Amiga CD32 Developer Notes* (Commodore, 19 May 1993) the open/close pair is
+the whole interface. There is no function to call. Opening it starts the
+animation shutting down, closing it waits for the shutdown to finish, and the
+notes tell developers not to error-check the open so the binary still runs where
+the library is absent.
 
-There was a build in which the animation player was an Amiga shared library, and
-by the time this master was cut it had been folded into the executable and the
-only thing left of it was the open/close pair. `freeanim` appears nowhere else
-on the disc.
+What *is* worth recording is the gap. Every other disc in this pipeline opens
+`freeanim` at the top of its start-up and closes it once its own set-up is done,
+using the interval the notes describe. Microcosm has already done all of its
+initialisation — globals, exception vectors, the debug copper list, three
+libraries — before it gets here, and then executes the open and the close **four
+instructions apart with nothing between them**. The position is right (the next
+instruction is `LoadView(NULL)`) and the effect is that the boot animation is
+given no time to fade.
 
 ## The retail build ships its debug console
 

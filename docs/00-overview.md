@@ -50,8 +50,10 @@ compressed, totalling 9.1 MB.
   `cd0:briefing.code`/`.data` and `cd0:eolb4.code`/`.data` sit in the loader's
   table with a presence flag of `0`. There is no fourth end-of-level boss and
   no briefing sequence on the disc.
-* **`freeanim.library` is opened and immediately closed**, its handle thrown
-  away. There is no `libs/` directory on the disc.
+* **`freeanim.library` is opened and closed four instructions apart**, with
+  nothing between them. That pair is the documented CD32 interface for
+  dismissing the boot animation — but every other disc in this pipeline puts its
+  initialisation inside the gap, and Microcosm's gap is empty.
 * **The retail build ships a debug console.** `DEBUG/PRINT.S`,
   `DEBUG/NUM.S`, `DEBUG/DEBUGCOPPERLIST.S` and `TASKS/CONSOLETASK.S` are all
   linked in, the debug copper list is the one installed at start-up, and
