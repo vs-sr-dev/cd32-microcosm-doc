@@ -1,0 +1,19 @@
+file 482934524 bytes, 30707 frames, ended at 0x1cc8fefc
+resyncs: 10 [('0x12b5eb64', '0x12b6fd24'), ('0x13384ea8', '0x13395c28'), ('0x13667288', '0x1368b100'), ('0x13b51b10', '0x13b675bc'), ('0x141144bc', '0x14148486'), ('0x145b464a', '0x145bcc08'), ('0x149f750c', '0x149fc498'), ('0x14b7c330', '0x14ba682c')]
+--- first frames ---
+0x0 look=['0x33b4', '0x2e40', '0x31dc', '0x36f4', '0x3bb4', '0x3cec', '0x4238', '0x4568', '0x4970', '0x4910', '0x4ecc'] tail=['0x1fe5dae', '0x2', '0x0']
+0x33f8 look=['0x2dfc', '0x31dc', '0x36f4', '0x3bb4', '0x3cec', '0x4238', '0x4568', '0x4970', '0x4910', '0x4ecc', '0x5254'] tail=['0x1fd3f52', '0x2', '0x10000']
+0x6238 look=['0x3198', '0x36f4', '0x3bb4', '0x3cec', '0x4238', '0x4568', '0x4970', '0x4910', '0x4ecc', '0x5254', '0x5410'] tail=['0x1fc1982', '0x2', '0x20000']
+   0x000000044 CPAL      124  ff ff 11 86 ff ff ff ff 00 00 00 00
+   0x0000000d4 CPIC    13072  12 4d ce 82 00 00 01 58 ed b1 07 20
+   0x00000343c CPAL      140  ff ff 11 76 ff ff ff ff 00 00 00 00
+   0x0000034dc CPIC    11592  ad 3b 3b 2a 00 00 02 49 52 c3 9f 4f
+   0x00000627c CPAL      148  ff ff 11 6e ff ff ff ff 00 00 00 00
+   0x000006324 CPIC    12508  94 d3 8a 83 00 00 02 59 6b 2b 4c 52
+--- chunk vocabulary ---
+CPIC  x30707        468407152 bytes  avg   15254
+CPAL  x23472         10491464 bytes  avg     446
+--- frame layouts ---
+x23472    CPAL+CPIC
+x7235     CPIC
+frame size: min 364  med 15404  max 40224  total 482070272

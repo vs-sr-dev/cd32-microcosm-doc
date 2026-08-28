@@ -1,0 +1,20 @@
+_work/
+__pycache__/
+*.pyc
+
+# never commit disc images, extracted assets, or any game data
+*.iso
+*.cue
+*.wav
+*.bin
+*.img
+*.raw
+*.iff
+*.mod
+*.png
+*.info
+*.code
+*.data
+cosm
+cbmbuild
+filelist.*

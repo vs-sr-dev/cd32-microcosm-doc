@@ -1,0 +1,35 @@
+=== platform / volume nouns ===
+cosm               {'MCOSM': 1}
+eolb5.data         {'3DO': 1, 'IBM': 1}
+waystat.code       {'CD32': 3, 'PSYGNOSIS': 2, 'MICROCOSM': 3}
+
+=== anything that looks like an AmigaDOS path (excluding cd0:) ===
+(only the executable and the .code overlays -- the .data overlays are
+ sampled audio and produce nothing but coincidence)
+cosm               020f00 EGGDGKSGLLFGFC:3/
+cosm               021a24 IM9KSSISXRBDH7I-G55:6420
+cosm               023895 EHIMPQRTTTVWURQMHEA:7
+cosm               02398d -0368:
+cosm               026950 2688:
+cosm               02a20a PD:Kqq
+cosm               02a346 5ZlnqqqqqqkJGQQ:
+cosm               02a6ca 4.:R8
+cosm               02ab19 .38:6
+cosm               02b22c 08459:70
+cosm               02b407 5RbgYMHA:1
+cosm               02b90c LhaTUVWYXVQME:0
+cosm               02ba62 5jmRSakqqgQPRQE:.
+cosm               02bf51 qqqqB:qqqc
+cosm               02c71e 28:95.
+cosm               02c950 VE:AP
+cosm               02cad1 PUG428:
+cosm               02e767 18:IH
+cosm               02f9c3 Qi:eYKe2
+cosm               02fa15 N_.N:NmYxoAi
+cosm               02fc2b aaRvR:S
+cosm               02fcc4 YURNICA:73-
+cosm               02ff7e .12366677799:
+cosm               030ccb .12678:
+eolb2.code         002464 Kx6-Kv:-Kx0-J
+eolb2.code         002566 DC:-Kb
+eolb3.code         006672 JmK4g68-K0:-K2

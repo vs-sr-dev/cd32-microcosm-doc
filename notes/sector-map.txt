@@ -1,0 +1,14 @@
+declared volume  255552 sectors = 523370496 bytes
+image            255777 sectors = 523831296 bytes  (overrun 225 sectors)
+unclaimed inside the volume: 15032 sectors
+  free run: LBA 23..15022  (15000 sectors)
+  free run: LBA 255520..255551  (32 sectors)
+
+cbmbuild (video)          482934524 bytes  92.27 % of the data track
+all other files             9563231 bytes   1.83 %
+
+audio track (track 2)  35809244 bytes = 203.0 s of CD audio
+whole disc             559179740 bytes
+  video (cbmbuild)     86.36 %
+  game code+data        1.71 %
+  Red Book audio        6.40 %

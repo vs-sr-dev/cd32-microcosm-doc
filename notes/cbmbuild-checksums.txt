@@ -1,0 +1,4 @@
+30707 frames checked
+headers whose 17 longwords do NOT sum to 'COSM': 0
+headers whose longword 16 high word != sequential frame index: 30627
+longword 15 (chunk count) distribution: {2: 23062, 1: 7235, 65538: 170, 131074: 170, 196610: 70}

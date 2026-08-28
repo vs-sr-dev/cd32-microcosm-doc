@@ -1,0 +1,5 @@
+name              oneShot   repeat  perCyc   rate   oct  ANNO              found in
+alarmlo.iff             0     1586      32   6005     1  Audio Engineer    first.data, level1.data, level2.data, level3.data, level4.data, level5.data
+carpast3.raw        18280        0      32   7919     1  AudioMasterIV     intro.data
+exec10b.raw         72620        0      32  19886     1  AudioMasterIV     theatre.data
+redalert.iff            0     4282      32   5593     1  Audio Engineer    cosm, eolb1.data, eolb2.data, eolb3.data, eolb5.data, first.data, level1.data, level2.data, level3.data, level4.data, level5.data
