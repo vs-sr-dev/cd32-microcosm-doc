@@ -169,6 +169,67 @@ per-plane token codec with a twelve-opcode vocabulary and a 2x CD to feed it
 would be expected to achieve. It is not trying to be small; it is trying to
 decode inside a frame time on a 14 MHz 68EC020 while the CD keeps arriving.
 
+## Why not CDXL
+
+Commodore shipped a streaming animation format for exactly this job, and two
+other discs in this pipeline use it — Marvin for a publisher logo, Prey CD32 for
+a 619-frame intro. Microcosm does not, and the reason is arithmetic rather than
+taste. Reproduced by [`tools/cdxlcost.py`](../tools/cdxlcost.py); raw output in
+[`notes/cdxl-cost.txt`](../notes/cdxl-cost.txt).
+
+**CDXL is uncompressed.** A frame costs the same whatever is in it. For the same
+30,707 frames at the same 320 x 144:
+
+| | B/frame | fps at 2x | total |
+|---|---:|---:|---:|
+| CDXL, 8 planes (256 colours) | 46,080 | **6.67** | **1,349 MB** |
+| CDXL, 7 planes (128 colours) | 40,320 | 7.62 | 1,181 MB |
+| CDXL, 6 planes (64 colours) | 34,560 | 8.89 | 1,012 MB |
+| CDXL, 5 planes (32 colours) | 28,800 | 10.67 | 843 MB |
+| CDXL, 4 planes (16 colours) | 23,040 | 13.33 | 675 MB |
+| CDXL, 3 planes (8 colours) | 17,280 | 17.78 | 506 MB |
+| CDXL at Prey CD32's geometry, 240 x 96 x 7 | 20,160 | 15.24 | 590 MB |
+| **Microcosm, measured** | **15,699** | **19.57** | **460 MB** |
+
+The question never reaches picture quality. **The film in CDXL at 256 colours is
+1,349 MB — more than two CDs.** To make it fit beside the 9.1 MB of game you
+would have to come down below eight colours, at which point you are not
+comparing two codecs but two different products. Even Prey's geometry, which is
+a real CDXL stream that really shipped on this format, comes to 590 MB for this
+much footage and still does not fit.
+
+The frame-rate column is the other half. Both figures are ceilings computed the
+same way — payload divided by the 307,200 bytes/s that `CD_CONFIG` asks the
+drive for — so the ratio holds even though the actual display rate is unresolved
+([12](12-open-questions.md)). CDXL at full depth tops out at **6.67 fps**
+against **19.57**, and 6.67 fps is a slideshow.
+
+**The structural reason is variance, and it is visible in the distribution:**
+
+```
+p0      364 bytes        p25   10,348        p75   21,280
+p1      912              p50   15,404        p90   26,208
+p5    2,376              p100  40,224
+```
+
+2,798 frames (9.1 %) cost under 5,000 bytes and 1,283 cost under 2,000 — shots
+where almost nothing moves, which the codec pays almost nothing for and which
+CDXL would charge 46,080 bytes each. A fixed-size container cannot spend its
+budget where the picture is; that is not a tuning difference, it is what the
+format is.
+
+The honest other side of the same distribution: **the worst frame costs 40,224
+bytes, 87.3 % of raw**, a ratio of 1.15:1. On a genuinely hard frame this codec
+barely beats storing the bitplanes. The 2.94:1 average is earned entirely in the
+low tail, which is another way of saying the encoder is exploiting inter-frame
+redundancy rather than compressing images.
+
+Two things this does *not* establish. Whether the codec is lossy was not
+determined — the token handler disassembled above copies literal longwords, and
+364-byte frames imply exact inter-frame differencing, but that is an inference.
+And the quantisation to 256 colours happened at encode time either way, so it is
+not a difference between the two containers.
+
 ## The palette
 
 `CPAL` payloads are longword entries beginning with `0x00000100` (256) and

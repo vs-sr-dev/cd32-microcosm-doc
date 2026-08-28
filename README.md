@@ -38,8 +38,8 @@ every figure and table in these pages from your own legally obtained copy.
 
 Raw tool output — the ISO listing, the entropy census, the sector map, the
 timestamp log, the module map, the container scan, the 261-movie table, the
-copper lists, the game text, the module and sample names — is in
-[`notes/`](notes/).
+copper lists, the CDXL cost comparison, the game text, the module and sample
+names — is in [`notes/`](notes/).
 
 ## Highlights
 
@@ -76,6 +76,16 @@ of each chunk's payload. Verified across all **30,707 frames: zero failures**.
 at the end of each plane. There is no chunky pixel in the pipeline to convert:
 the conversion happened once, offline, on the Silicon Graphics machines that
 rendered the film.
+
+**Commodore shipped a format for this and it would not have fitted.** CDXL is
+uncompressed, so a frame costs the same whatever is in it: these 30,707 frames at
+320 x 144 in 256 colours come to **1,349 MB**, more than two CDs, and cap out at
+**6.67 fps** on a 2x drive against the in-house codec's 19.57. Even the geometry
+Prey CD32's real CDXL stream used — 240 x 96 at 7 planes — is 590 MB for this
+much footage. The reason the in-house codec wins is variance rather than
+cleverness: 9.1 % of frames cost under 5,000 bytes and the smallest is **364**,
+while the worst costs 40,224 — 87.3 % of raw, a ratio of 1.15:1. A fixed-size
+container cannot spend its budget where the picture is.
 
 **The executable still has its whole source tree in it.** 77 `HUNK_DEBUG`
 blocks name every assembler file and where its code starts:
@@ -157,6 +167,7 @@ Python 3, no dependencies except `capstone` for the disassembler helper.
 | `cosmsum.py` | Verifies the `'COSM'` header checksum over every frame |
 | `datalumps.py` | Reads the lump directory of each `.data` overlay, detects modules |
 | `iffscan.py` | Finds embedded IFF 8SVX headers and their `NAME`/`ANNO` chunks |
+| `cdxlcost.py` | What the same footage would have cost in CDXL |
 | `gametext.py` | Pulls the readable game text out of the overlays |
 | `platsweep.py` | Checklist step 15: traces of the game's other releases |
 

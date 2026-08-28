@@ -1,0 +1,29 @@
+measured: 30707 frames, 482070272 bytes of video payload
+          15699 bytes/frame average, 40224 largest, 364 smallest
+
+frame-size distribution
+  p0       364 bytes
+  p1       912 bytes
+  p5      2376 bytes
+  p10     5232 bytes
+  p25    10348 bytes
+  p50    15404 bytes
+  p75    21280 bytes
+  p90    26208 bytes
+  p99    32416 bytes
+  p100   40224 bytes
+  under 5,000 bytes: 2798 frames (9.1 %)
+  under 2,000 bytes: 1283 frames
+
+format                               B/frame fps at 2x MB for 30707
+CDXL 8 planes (256 colours)            46080      6.67       1349
+CDXL 7 planes (128 colours)            40320      7.62       1181
+CDXL 6 planes (64 colours)             34560      8.89       1012
+CDXL 5 planes (32 colours)             28800     10.67        843
+CDXL 4 planes (16 colours)             23040     13.33        675
+CDXL 3 planes (8 colours)              17280     17.78        506
+CDXL at Prey CD32 geometry 240x96x7     20160     15.24        590
+Microcosm, measured                    15699     19.57        460
+
+compression against an 8-plane raw frame (46080 bytes): 2.94:1 on average,
+but only 1.15:1 on the largest frame, which is 87.3 % of raw.
