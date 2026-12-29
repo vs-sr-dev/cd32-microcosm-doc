@@ -7,7 +7,7 @@ Produced by [`tools/copper.py`](../tools/copper.py); raw output in
 
 The cheapest AGA test in this pipeline's checklist is which palette call the
 program makes: `LoadRGB4` (graphics `-192`, 12-bit, OCS/ECS) against
-`LoadRGB32` (`-858`, 24-bit, AGA). On Microcosm the answer is **neither**.
+`LoadRGB32` (`-882`, 24-bit, AGA). On Microcosm the answer is **neither**.
 A histogram of every `jsr d16(a6)` in the code hunk finds `-222` (`LoadView`)
 and `-270` (`WaitTOF`) and nothing else from `graphics.library`. The library is
 opened so that the display can be taken away from Intuition, and after that the
